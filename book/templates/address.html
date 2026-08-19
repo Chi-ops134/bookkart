@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Address{% endblock title %}
+{% block main-content %}
+
+<style>
+  .bk-account-wrap{
+    background-color: var(--bk-bg, #f6f4f0);
+    padding: 3rem 0 4rem;
+    min-height: 60vh;
+  }
+
+  .bk-welcome{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: var(--bk-teal, #12403b);
+    margin-bottom: 2rem;
+  }
+
+  .bk-welcome span{
+    color: var(--bk-amber, #e8a33d);
+  }
+
+  /* Sidebar */
+  .bk-account-nav{
+    background-color: #fff;
+    border: 1px solid var(--bk-line, #e7e2d8);
+    border-radius: 16px;
+    padding: .8rem;
+  }
+
+  .bk-account-nav .btn{
+    text-align: left;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: .7rem 1rem;
+    margin-bottom: .4rem;
+    color: var(--bk-ink, #1c1b1a);
+    background-color: transparent;
+    border: none;
+  }
+
+  .bk-account-nav .btn:hover{
+    background-color: var(--bk-bg, #f6f4f0);
+  }
+
+  .bk-account-nav .btn.active-link{
+    background-color: var(--bk-teal, #12403b);
+    color: #fff;
+  }
+
+  /* Address cards */
+  .bk-address-card{
+    background-color: #fff;
+    border: 1px solid var(--bk-line, #e7e2d8);
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(18,64,59,0.06);
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .bk-address-card .card-body{
+    padding: 1.6rem;
+  }
+
+  .bk-address-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background-color: rgba(18,64,59,0.08);
+    color: var(--bk-teal, #12403b);
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: .3rem .9rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  .bk-address-row{
+    display: flex;
+    gap: .5rem;
+    font-size: .95rem;
+    color: var(--bk-muted, #6f6a62);
+    margin-bottom: .5rem;
+  }
+
+  .bk-address-row strong{
+    color: var(--bk-ink, #1c1b1a);
+    min-width: 76px;
+    font-weight: 600;
+  }
+
+  .bk-btn-update{
+    background-color: var(--bk-amber, #e8a33d);
+    color: #12403b;
+    font-weight: 700;
+    border: none;
+    border-radius: 999px;
+    padding: .5rem 1.4rem;
+    width: 100%;
+    margin-top: .8rem;
+  }
+
+  .bk-btn-update:hover{
+    color: #12403b;
+    opacity: .9;
+  }
+
+  .bk-empty-state{
+    background-color: #fff;
+    border: 1px dashed var(--bk-line, #e7e2d8);
+    border-radius: 16px;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--bk-muted, #6f6a62);
+  }
+</style>
+
+<div class="bk-account-wrap">
+  <div class="container">
+
+    <h3 class="bk-welcome">Welcome, <span class="text-capitalize">{{request.user}}</span></h3>
+
+    <div class="row">
+      <div class="col-sm-3 col-lg-2 mb-4">
+        <div class="bk-account-nav">
+          <ul class="list-unstyled m-0">
+            <li class="d-grid"><a href="{% url 'profile' %}" class="btn">Profile</a></li>
+            <li class="d-grid"><a href="{% url 'address' %}" class="btn active-link">Address</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-sm-9 col-lg-9 offset-lg-1">
+        <div class="row">
+          {% for ad in add %}
+          <div class="col-sm-6 mb-4">
+            <div class="bk-address-card">
+              <div class="card-body">
+                <span class="bk-address-badge"><i class="fa fa-map-marker-alt"></i> Address {{forloop.counter}}</span>
+                <div class="bk-address-row"><strong>Name</strong><span>{{ad.name}}</span></div>
+                <div class="bk-address-row"><strong>Locality</strong><span>{{ad.locality}}</span></div>
+                <div class="bk-address-row"><strong>Mobile</strong><span>{{ad.mobile}}</span></div>
+                <div class="bk-address-row"><strong>City</strong><span>{{ad.city}}</span></div>
+                <a href="{% url 'updateAddress' pk=ad.id %}" type="button" class="btn bk-btn-update">Update Address</a>
+              </div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12">
+            <div class="bk-empty-state">
+              <i class="fa fa-map-marker-alt fa-2x mb-2"></i>
+              <p class="mb-0">You haven't added any addresses yet.</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock main-content %}
