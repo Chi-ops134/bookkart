@@ -1,235 +1,25 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Customer Registration{% endblock title %}
+{% block title %}Sign up{% endblock title %}
 {% block main-content %}
-
-<style>
-  .bk-auth-wrap{
-    background-color: var(--bk-bg, #f6f4f0);
-    padding: 3rem 1rem;
-    min-height: 75vh;
-    display: flex;
-    align-items: center;
-  }
-
-  .bk-auth-panel{
-    max-width: 960px;
-    margin: 0 auto;
-    background-color: #fff;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 16px 40px rgba(18,64,59,0.1);
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  /* Left brand panel */
-  .bk-auth-side{
-    flex: 1 1 320px;
-    background: linear-gradient(150deg, var(--bk-teal, #12403b) 0%, #0b2825 100%);
-    color: #f6f4f0;
-    padding: 3rem 2.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .bk-auth-side h2{
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    font-size: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .bk-auth-side h2 .accent{
-    color: var(--bk-amber, #e8a33d);
-  }
-
-  .bk-auth-side p{
-    color: #d8d3c6;
-    margin-bottom: 2rem;
-  }
-
-  .bk-auth-side ul{
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .bk-auth-side ul li{
-    display: flex;
-    align-items: center;
-    gap: .7rem;
-    margin-bottom: 1rem;
-    font-size: .95rem;
-    color: #f1ede3;
-  }
-
-  .bk-auth-side ul li i{
-    color: var(--bk-amber, #e8a33d);
-  }
-
-  /* Right form panel */
-  .bk-auth-form-side{
-    flex: 1 1 380px;
-    padding: 3rem 2.5rem;
-  }
-
-  .bk-auth-form-side h3{
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    color: var(--bk-teal, #12403b);
-    margin-bottom: .3rem;
-  }
-
-  .bk-auth-form-side .bk-auth-subtitle{
-    color: var(--bk-muted, #6f6a62);
-    margin-bottom: 1.8rem;
-    font-size: .95rem;
-  }
-
-  .bk-auth-form-side form{
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-
-  .bk-field{
-    margin-bottom: 1.2rem;
-  }
-
-  .bk-auth-form-side label{
-    display: block;
-    font-weight: 600;
-    font-size: .88rem;
-    color: var(--bk-ink, #1c1b1a);
-    margin-bottom: .35rem;
-  }
-
-  .bk-auth-form-side input[type="text"],
-  .bk-auth-form-side input[type="password"],
-  .bk-auth-form-side input[type="email"],
-  .bk-auth-form-side input[type="number"],
-  .bk-auth-form-side select,
-  .bk-auth-form-side textarea{
-    width: 100%;
-    border: 1px solid var(--bk-line, #e7e2d8);
-    border-radius: 10px;
-    padding: .65rem .9rem;
-    font-family: 'Inter', sans-serif;
-    font-size: .95rem;
-    background-color: var(--bk-bg, #f6f4f0);
-    transition: border-color .15s ease, box-shadow .15s ease;
-  }
-
-  .bk-auth-form-side input:focus,
-  .bk-auth-form-side select:focus,
-  .bk-auth-form-side textarea:focus{
-    outline: none;
-    border-color: var(--bk-teal, #12403b);
-    box-shadow: 0 0 0 3px rgba(18,64,59,0.12);
-    background-color: #fff;
-  }
-
-  .bk-field-error{
-    display: block;
-    font-size: .8rem;
-    margin-top: .3rem;
-  }
-
-  .bk-btn-register{
-    width: 100%;
-    background-color: var(--bk-amber, #e8a33d);
-    color: #12403b !important;
-    font-weight: 700;
-    border: none;
-    border-radius: 999px;
-    padding: .75rem;
-    font-size: 1rem;
-    margin-top: .5rem;
-    cursor: pointer;
-  }
-
-  .bk-btn-register:hover{
-    opacity: .92;
-  }
-
-  .bk-auth-switch{
-    text-align: center;
-    margin-top: 1.4rem;
-    font-size: .92rem;
-    color: var(--bk-muted, #6f6a62);
-  }
-
-  .bk-auth-switch a{
-    color: var(--bk-teal, #12403b);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .bk-auth-switch a:hover{
-    text-decoration: underline;
-  }
-
-  .bk-auth-form-side .alert{
-    border-radius: 10px;
-    border: none;
-  }
-
-  @media (max-width: 767px){
-    .bk-auth-side{ text-align: center; }
-    .bk-auth-side ul li{ justify-content: center; }
-  }
-</style>
-
-<div class="bk-auth-wrap">
-  <div class="bk-auth-panel">
-
-    <div class="bk-auth-side">
-      <h2>Join <span class="accent">BookKart</span></h2>
-      <p>Create your account and start buying and selling used books with students near you.</p>
-      <ul>
-        <li><i class="fa fa-check-circle"></i> Buy books at student-friendly prices</li>
-        <li><i class="fa fa-check-circle"></i> Sell the books you've outgrown</li>
-        <li><i class="fa fa-check-circle"></i> Track orders and wishlist easily</li>
-      </ul>
+<section class="stage">
+  <div class="wrap">
+    <div class="openbook">
+      <div class="pg l">
+        <h1>Get your spot in the market</h1>
+        <p>Create an account to buy and sell used books with other students.</p>
+        <ul><li>Pay less than the original price</li><li>Sell books you have finished</li><li>Follow your orders</li></ul>
+      </div>
+      <div class="pg r">
+        <h2>Create your account</h2>
+        <p class="lede">You can start buying and selling right after.</p>
+        <form action="" method="post" novalidate>
+          {% include '_fields.html' %}
+          <button type="submit" class="btn wide">Create account</button>
+        </form>
+        <p class="aside">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+      </div>
     </div>
-
-    <div class="bk-auth-form-side">
-      <h3>Create Account</h3>
-      <p class="bk-auth-subtitle">Fill in your details to get started</p>
-
-      <form action="" method="post" novalidate>
-        {% csrf_token %}
-
-        {% for fm in form %}
-          <div class="bk-field">
-            {{fm.label_tag}}
-            {{fm}}
-            <small class="text-danger bk-field-error">{{fm.errors|striptags}}</small>
-          </div>
-        {% endfor %}
-
-        <input type="submit" value="Submit" class="bk-btn-register">
-
-        <div class="bk-auth-switch">
-          Existing User? <a href="{% url 'login' %}">Login Now</a>
-        </div>
-
-        {% if form.non_field_errors %}
-          {% for error in form.non_field_errors %}
-            <p class="alert alert-danger my-3">{{error}}</p>
-          {% endfor %}
-        {% endif %}
-
-        {% if messages %}
-          {% for msg in messages %}
-            <div class="alert alert-{{msg.tags}}" role="alert">{{msg}}</div>
-          {% endfor %}
-        {% endif %}
-      </form>
-    </div>
-
   </div>
-</div>
-
+</section>
 {% endblock main-content %}

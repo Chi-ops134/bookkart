@@ -1,0 +1,10 @@
+# Your database (accounts, orders and addresses) stays on your computer
+db.sqlite3
+*.sqlite3
+# Secret keys for this computer
+bookexchange/local_secrets.py
+__pycache__/
+*.pyc
+env_bookexchange/
+staticfiles/
+.vercel

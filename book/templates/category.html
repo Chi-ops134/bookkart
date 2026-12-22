@@ -1,182 +1,33 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Category{% endblock title %}
-
+{% block title %}{{ shelf_name|default:'Books' }}{% endblock title %}
 {% block main-content %}
-
-<style>
-  .bk-category-wrap {
-    background-color: var(--bk-bg, #f6f4f0);
-    padding: 3rem 0 4rem;
-    min-height: 60vh;
-  }
-
-  /* Filter sidebar */
-  .bk-filter-card {
-    background-color: #fff;
-    border: 1px solid var(--bk-line, #e7e2d8);
-    border-radius: 16px;
-    padding: 1.2rem;
-    position: sticky;
-    top: 90px;
-  }
-
-  .bk-filter-title {
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    color: var(--bk-teal, #12403b);
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-    padding-left: .3rem;
-  }
-
-  .bk-filter-card .list-group-item {
-    border: none;
-    border-radius: 10px !important;
-    margin-bottom: .3rem;
-    font-weight: 500;
-    color: var(--bk-ink, #1c1b1a);
-    padding: .65rem 1rem;
-  }
-
-  .bk-filter-card .list-group-item:hover {
-    background-color: var(--bk-bg, #f6f4f0);
-  }
-
-  .bk-filter-card .list-group-item.active {
-    background-color: var(--bk-teal, #12403b);
-    color: #fff;
-  }
-
-  /* Product grid */
-  .bk-product-card {
-    background-color: #fff;
-    border: 1px solid var(--bk-line, #e7e2d8);
-    border-radius: 16px;
-    overflow: hidden;
-    height: 100%;
-    text-decoration: none;
-    display: block;
-    color: inherit;
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-
-  .bk-product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(18, 64, 59, 0.1);
-    color: inherit;
-  }
-
-  .bk-product-img-wrap {
-    background-color: var(--bk-bg, #f6f4f0);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 200px;
-    overflow: hidden;
-  }
-
-  .bk-product-img-wrap img {
-    max-height: 180px;
-    max-width: 90%;
-    object-fit: contain;
-  }
-
-  .bk-product-body {
-    padding: 1rem 1.1rem 1.2rem;
-    text-align: left;
-  }
-
-  .bk-product-title {
-    font-weight: 600;
-    font-size: .98rem;
-    color: var(--bk-ink, #1c1b1a);
-    margin-bottom: .5rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: 2.5em;
-  }
-
-  .bk-product-price {
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    color: var(--bk-teal, #12403b);
-    font-size: 1.15rem;
-  }
-
-  .bk-product-price small {
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    color: var(--bk-muted, #6f6a62);
-    margin-left: .4rem;
-  }
-
-  .bk-empty-products {
-    text-align: center;
-    padding: 4rem 1.5rem;
-    background-color: #fff;
-    border: 1px dashed var(--bk-line, #e7e2d8);
-    border-radius: 20px;
-    color: var(--bk-muted, #6f6a62);
-  }
-
-  .bk-empty-products i {
-    font-size: 3rem;
-    color: var(--bk-teal, #12403b);
-    opacity: .3;
-    margin-bottom: 1rem;
-  }
-</style>
-
-<div class="bk-category-wrap">
-  <div class="container">
-    <div class="row">
-
-      <div class="col-sm-3 mb-4">
-        <div class="bk-filter-card">
-          <div class="bk-filter-title">Categories</div>
-          <div class="list-group">
-            {% for val in title %}
-            <a href="{% url 'category-title' val.title %}" class="list-group-item list-group-item-action"
-              aria-current="true">{{val.title}}</a>
-            {% endfor %}
-          </div>
-        </div>
+<section class="section">
+  <div class="wrap">
+    {% if product %}
+    <div class="head">
+      <div>
+        <h1>{{ shelf_name|default:product.0.title }}</h1>
+        <p class="lede">{{ product|length }} item{{ product|length|pluralize }} on sale</p>
       </div>
-
-      <div class="col-sm-9">
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
-          {% for prod in product %}
-          <div class="col">
-            <a href="{% url 'product-detail' prod.id %}" class="bk-product-card">
-              <div class="bk-product-img-wrap">
-                <img src="{{prod.product_image.url}}" alt="{{prod.title}}">
-              </div>
-              <div class="bk-product-body">
-                <div class="bk-product-title">{{prod.title}}</div>
-                <div class="bk-product-price">
-                  Rs. {{prod.discounted_price}}
-                  <small class="text-decoration-line-through">Rs. {{prod.selling_price}}</small>
-                </div>
-              </div>
-            </a>
-          </div>
-          {% empty %}
-          <div class="col-12">
-            <div class="bk-empty-products">
-              <i class="fa fa-book"></i>
-              <p class="mb-0">No books found in this category yet.</p>
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-
+      {% if sort %}
+      <nav class="sorts" aria-label="Sort by">
+        <a href="?sort=new" {% if sort == 'new' %}aria-current="true"{% endif %}>Newest</a>
+        <a href="?sort=low" {% if sort == 'low' %}aria-current="true"{% endif %}>Lowest price</a>
+        <a href="?sort=high" {% if sort == 'high' %}aria-current="true"{% endif %}>Highest price</a>
+        <a href="?sort=title" {% if sort == 'title' %}aria-current="true"{% endif %}>A to Z</a>
+      </nav>
+      {% endif %}
     </div>
+    <div class="books">{% for item in product %}{% include '_book.html' %}{% endfor %}</div>
+    {% else %}
+    <div class="slip panel">
+      <div class="badge"><i class="fas fa-book-open"></i></div>
+      <h1>Nothing here yet</h1>
+      <p>Nobody has put out a book for this section. Be the first, or look through everything else.</p>
+      <div class="actions"><a class="btn" href="{% url 'sell' %}">Sell a book</a><a class="btn ghost" href="{% url 'books' %}">See every book</a></div>
+    </div>
+    {% endif %}
   </div>
-</div>
-
+</section>
 {% endblock main-content %}

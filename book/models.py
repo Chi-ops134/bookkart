@@ -54,6 +54,7 @@ CATEGORY_CHOICES=(
     ('IC','ENGLISH'),
     ('MS','GRAPH THEORY'),
     ('ML','LABCOAT'),
+    ('NV','NOVELS'),
     ('OT','OTHER PRODUCTS'),
 )
 
@@ -67,6 +68,23 @@ class Product(models.Model):
     prodapp = models.TextField(default='')
     category = models.CharField(choices=CATEGORY_CHOICES, max_length=2)
     product_image = models.ImageField(upload_to='product')
+
+    # The six pictures that came with the project are plain placeholders, so the
+    # site draws a proper cover for those (and for items with no photo) instead.
+    PLACEHOLDERS = {'maths.jpeg', 'graphics.jpeg', 'english.jpeg', 'engmaths.jpeg', 'labcoat.jpeg', 'calculator.jpeg'}
+
+    @property
+    def has_photo(self):
+        return bool(self.product_image) and self.product_image.name.split('/')[-1] not in self.PLACEHOLDERS
+
+    @property
+    def look(self):
+        return (self.id or 0) % 7
+
+    @property
+    def saving(self):
+        return max(0, self.selling_price - self.discounted_price)
+
     def __str__(self):
         return self.title
 
@@ -118,6 +136,14 @@ class OrderPlaced(models.Model):
     @property
     def total_cost(self):
         return self.quantity * self.product.discounted_price
+
+class Attempt(models.Model):
+    """One login, register or password reset try. Used by ratelimit.py and cleared after a few minutes."""
+    key = models.CharField(max_length=64)
+    at = models.DateTimeField()
+
+    class Meta:
+        indexes = [models.Index(fields=['key', 'at'], name='attempt_key_at')]
 
 class Wishlist(models.Model):
     user = models.ForeignKey(User,on_delete=models.CASCADE)

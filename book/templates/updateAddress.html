@@ -1,142 +1,18 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Update Address{% endblock title %}
+{% block title %}Edit address{% endblock title %}
 {% block main-content %}
-
-<style>
-  .bk-addr-wrap{
-    background-color: var(--bk-bg, #f6f4f0);
-    padding: 2.5rem 1rem;
-    min-height: 60vh;
-  }
-
-  .bk-addr-greet{
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    color: var(--bk-teal, #12403b);
-    margin-bottom: 1.5rem;
-  }
-
-  .bk-addr-card{
-    background-color: #fff;
-    border-radius: 22px;
-    box-shadow: 0 16px 40px rgba(18,64,59,0.1);
-    padding: 2.25rem;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .bk-addr-heading{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 1.5rem;
-  }
-
-  .bk-addr-icon{
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: rgba(18,64,59,0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .bk-addr-icon i{
-    color: var(--bk-teal, #12403b);
-    font-size: 1.1rem;
-  }
-
-  .bk-addr-heading span{
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    color: var(--bk-teal, #12403b);
-    font-size: 1.15rem;
-  }
-
-  .bk-addr-card label{
-    color: var(--bk-teal, #12403b);
-    font-weight: 600;
-    font-size: .9rem;
-    margin-bottom: .4rem;
-  }
-
-  .bk-addr-card .form-control{
-    border-radius: 12px;
-    border: 1px solid rgba(18,64,59,0.15);
-    padding: .65rem .9rem;
-  }
-
-  .bk-addr-card .form-control:focus{
-    border-color: var(--bk-teal, #12403b);
-    box-shadow: 0 0 0 3px rgba(18,64,59,0.1);
-  }
-
-  .bk-addr-field{
-    margin-bottom: 1.1rem;
-  }
-
-  .bk-addr-btn-update{
-    background-color: var(--bk-amber, #e8a33d);
-    color: #12403b;
-    font-weight: 700;
-    border: none;
-    border-radius: 999px;
-    padding: .65rem 1.8rem;
-  }
-
-  .bk-addr-btn-update:hover{
-    opacity: .92;
-    color: #12403b;
-  }
-
-  .bk-addr-btn-back{
-    background-color: #fff;
-    color: var(--bk-teal, #12403b);
-    font-weight: 700;
-    border: 1px solid rgba(18,64,59,0.15);
-    border-radius: 999px;
-    padding: .65rem 1.8rem;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  .bk-addr-btn-back:hover{
-    background-color: rgba(18,64,59,0.05);
-    color: var(--bk-teal, #12403b);
-  }
-</style>
-
-<div class="bk-addr-wrap">
-  <div class="container">
-
-    <h3 class="bk-addr-greet">Welcome <span class="text-capitalize">{{ request.user }}</span></h3>
-
-    <div class="bk-addr-card">
-      <div class="bk-addr-heading">
-        <div class="bk-addr-icon"><i class="fa fa-map-marker-alt"></i></div>
-        <span>Update address</span>
+<section class="section">
+  <div class="wrap">
+    {% include '_account.html' with tab='address' %}
+    <form class="panel" style="max-width:820px" action="" method="post">
+      <h2>Edit address</h2><br>
+      <div class="two">{% include '_fields.html' %}</div>
+      <div class="actions">
+        <button type="submit" class="btn">Save changes</button>
+        <a href="{% url 'address' %}" class="btn ghost">Back</a>
       </div>
-
-      <form action="" method="post">
-        {% csrf_token %}
-        {% for fm in form %}
-          <div class="bk-addr-field">
-            {{ fm.label_tag }}
-            {{ fm }}
-            <small class="text-danger d-block mt-1">{{ fm.errors|striptags }}</small>
-          </div>
-        {% endfor %}
-
-        <div class="d-flex gap-2 mt-3">
-          <button type="submit" class="btn bk-addr-btn-update">Save changes</button>
-          <a href="{% url 'address' %}" class="btn bk-addr-btn-back">Back</a>
-        </div>
-      </form>
-    </div>
-
+    </form>
   </div>
-</div>
-
+</section>
 {% endblock main-content %}

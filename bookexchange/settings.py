@@ -10,22 +10,36 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Secret keys come from environment variables when hosted, and from
+# local_secrets.py (never uploaded) on your own computer.
+try:
+    from . import local_secrets
+    LOCAL = vars(local_secrets)
+except ImportError:
+    LOCAL = {}
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-9l3lc!wqy26*9^f(6#3j+#&zwdzk#721=4ge$$@$6&k2^6(=ug'
-
+SECRET_KEY = os.environ.get('SECRET_KEY') or LOCAL.get('SECRET_KEY', '')
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', '1') == '1'
+if not DEBUG and not os.environ.get('SECRET_KEY'):
+    raise RuntimeError('Set the SECRET_KEY environment variable')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com', '.vercel.app'] + [h for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h]
+CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com', 'https://*.vercel.app']
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+if not DEBUG:
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
 
 
 # Application definition
@@ -42,11 +56,13 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'book.ratelimit.RateLimitMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -76,7 +92,9 @@ WSGI_APPLICATION = 'bookexchange.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': os.environ.get('BOOKKART_DB', BASE_DIR / 'db.sqlite3'),
+        # Several servers share this file: wait for each other instead of failing
+        'OPTIONS': {'timeout': 20, 'transaction_mode': 'IMMEDIATE'},
     }
 }
 
@@ -84,20 +102,8 @@ DATABASES = {
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]
+# Any password is accepted. Guessing is slowed down by book/ratelimit.py instead.
+AUTH_PASSWORD_VALIDATORS = []
 
 
 # Internationalization
@@ -116,6 +122,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+# WhiteNoise serves the CSS, JS and pictures straight from the app folders
+WHITENOISE_USE_FINDERS = True
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -126,9 +134,13 @@ MEDIA_ROOT = BASE_DIR / 'media'
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
-RAZOR_KEY_ID = "rzp_test_LxRqAytA5m1RfA"
-RAZOR_KEY_SECRET = "5IXsKXQ4NR89wHUZNs3GNVur"
-
+RAZOR_KEY_ID = os.environ.get('RAZOR_KEY_ID') or LOCAL.get('RAZOR_KEY_ID', '')
+RAZOR_KEY_SECRET = os.environ.get('RAZOR_KEY_SECRET') or LOCAL.get('RAZOR_KEY_SECRET', '')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = '/profile/'
+LOGIN_REDIRECT_URL = '/'
+
+# Set by cluster.py when the site runs behind the load balancer
+BEHIND_BALANCER = os.environ.get('BEHIND_BALANCER') == '1'
+# Hosting companies put the visitor's real address in a header. List the ones to trust, best first.
+CLIENT_IP_HEADERS = [h for h in os.environ.get('CLIENT_IP_HEADERS', '').split(',') if h]

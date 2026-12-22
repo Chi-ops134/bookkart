@@ -1,17 +1,62 @@
 from django.db.models import Count
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
+from django.urls import reverse
 from django.views import View
 import razorpay
-from . models import Cart, Customer, OrderPlaced, Payment, Product, Wishlist
+from difflib import get_close_matches
+import re
+from . models import CATEGORY_CHOICES, Cart, Customer, OrderPlaced, Payment, Product, Wishlist
 from . forms import CustomerProfileForm, CustomerRegistrationForm, BookSellForm
 from django.contrib import messages
+from django.contrib.auth import login
 from django.db.models import Q
 from django.conf import settings
 from django.contrib.auth.decorators import login_required 
 from django.utils.decorators import method_decorator
 
 # Create your views here.
+SORTS = {'new': '-id', 'low': 'discounted_price', 'high': '-discounted_price', 'title': 'title'}
+
+def sort_books(request, books):
+    sort = request.GET.get('sort')
+    sort = sort if sort in SORTS else 'new'
+    return books.order_by(SORTS[sort]), sort
+
+def words_in(text):
+    return re.findall(r'[a-z0-9+#]+', text.lower())
+
+def find_books(query):
+    """Search titles, authors, subjects and years. Returns (books, exact)."""
+    wanted = [w for w in words_in(query) if w not in ('the', 'a', 'an', 'of', 'and', 'for', 'book', 'books')] or words_in(query)
+    if not wanted:
+        return [], True
+    names = dict(CATEGORY_CHOICES)
+    shop = []
+    for p in Product.objects.order_by('-id'):
+        text = ' '.join(words_in(f'{p.title} {p.composition} {p.prodapp} {p.description} {names.get(p.category, "")}'))
+        shop.append((p, ' ' + ' '.join(words_in(p.title)), ' ' + text))
+
+    # A word counts when something in the listing starts with it. Longer words can match anywhere.
+    def hit(word, text):
+        return ' ' + word in text or (len(word) > 4 and word in text)
+
+    def look(words, need_all):
+        found = []
+        for p, title, text in shop:
+            hits = sum(hit(w, text) for w in words)
+            if hits == len(words) or (hits and not need_all):
+                found.append((-hits, -sum(hit(w, title) for w in words), len(found), p))
+        return [f[-1] for f in sorted(found, key=lambda f: f[:3])]
+
+    exact = look(wanted, True)
+    if exact:
+        return exact, True
+    # Fix small spelling mistakes, then settle for listings that match some of the words
+    known = {w for _, _, text in shop for w in text.split() if len(w) > 3}
+    fixed = [w if any(hit(w, t) for _, _, t in shop) else (get_close_matches(w, known, 1, .8) or [w])[0] for w in wanted]
+    return look(fixed, True) or look(fixed, False), False
+
 @login_required
 def home(request):
     totalitem = 0
@@ -19,6 +64,11 @@ def home(request):
     if request.user.is_authenticated:
         totalitem = len(Cart.objects.filter(user=request.user))
         wishitem = len(Wishlist.objects.filter(user=request.user))
+    everything = list(Product.objects.order_by('-id'))
+    latest = everything[:12]
+    piles = [everything[n:28:4] for n in range(4)]
+    bargains = sorted(everything, key=lambda p: p.discounted_price)[:12]
+    total = len(everything)
     return render(request, "home.html", locals())
 
 @login_required
@@ -49,6 +99,8 @@ class CategoryView(View):
             wishitem = len(Wishlist.objects.filter(user=request.user))
         product = Product.objects.filter(category=val)
         title = Product.objects.filter(category=val).values('title')
+        shelf_name = dict(CATEGORY_CHOICES).get(val, 'Books').capitalize()
+        product, sort = sort_books(request, product)
         return render(request, "category.html", locals())
 
 @method_decorator(login_required, name='dispatch')
@@ -68,6 +120,7 @@ class ProductDetail(View):
     def get(self, request, pk):
         product = Product.objects.get(pk=pk)
         wishlist = Wishlist.objects.filter(Q(product=product) & Q(user=request.user))
+        related = Product.objects.filter(category=product.category).exclude(pk=pk).order_by('-id')[:6]
         
         totalitem = 0
         wishitem = 0
@@ -89,8 +142,10 @@ class CustomerRegistrationView(View):
     def post(self, request):
         form = CustomerRegistrationForm(request.POST)
         if form.is_valid():
-            form.save()
-            messages.success(request, "Congratulations! User Registered Successfully")
+            user = form.save()
+            login(request, user)
+            messages.success(request, f"Welcome to BookKart, {user.username}!")
+            return redirect("home")
         else:
             messages.warning(request, "Invalid Input Data")
         return render(request, 'customerregistration.html', locals())
@@ -221,7 +276,7 @@ def sell_book(request):
         else:
             messages.warning(request, "Invalid Input Data")
     else:
-        form = BookSellForm()
+        form = BookSellForm(initial={k: request.GET[k] for k in ('title', 'discounted_price') if request.GET.get(k)})
     return render(request, 'sell.html', locals())
     
 @method_decorator(login_required, name='dispatch')
@@ -383,11 +438,27 @@ def minus_wishlist(request):
 
 @login_required
 def search(request):
-    query = request.GET.get('search', '')
-    totalitem = 0
-    wishitem = 0
-    if request.user.is_authenticated:
-        totalitem = len(Cart.objects.filter(user=request.user))
-        wishitem = len(Wishlist.objects.filter(user=request.user))
-    product = Product.objects.filter(Q(title__icontains=query) | Q(description__icontains=query)) if query else Product.objects.none()
-    return render(request, "search.html", locals())
+    query = request.GET.get('search', '').strip()
+    totalitem = len(Cart.objects.filter(user=request.user))
+    wishitem = len(Wishlist.objects.filter(user=request.user))
+    product, exact = find_books(query)
+    if not product:
+        others = Product.objects.order_by('-id')[:12]
+    return render(request, "search.html", locals())
+
+@login_required
+def suggest(request):
+    """Matches shown under the search box while typing."""
+    found, _ = find_books(request.GET.get('q', ''))
+    return JsonResponse({'books': [
+        {'title': p.title, 'by': p.composition, 'price': f'{p.discounted_price:.0f}', 'url': reverse('product-detail', args=[p.id])}
+        for p in found[:6]
+    ]})
+
+@login_required
+def all_books(request):
+    totalitem = len(Cart.objects.filter(user=request.user))
+    wishitem = len(Wishlist.objects.filter(user=request.user))
+    shelf_name = 'Every book'
+    product, sort = sort_books(request, Product.objects.all())
+    return render(request, "category.html", locals())

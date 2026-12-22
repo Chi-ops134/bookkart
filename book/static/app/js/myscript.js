@@ -56,7 +56,7 @@ $('.remove-cart').click(function(){
             if (document.getElementById("totalamount")) {
                 document.getElementById("totalamount").innerText = "Rs. " + data.totalamount;
             }
-            $(eml).closest('.bk-cart-item').remove();
+            $(eml).closest('.bk-cart-item').remove(); if (!$('.bk-cart-item').length) window.location.reload();
         }
     });
 });

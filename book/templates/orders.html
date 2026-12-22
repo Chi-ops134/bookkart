@@ -2,218 +2,30 @@
 {% load static %}
 {% block title %}Orders{% endblock title %}
 {% block main-content %}
-
-<style>
-  .bk-account-wrap{
-    background-color: var(--bk-bg, #f6f4f0);
-    padding: 3rem 0 4rem;
-    min-height: 60vh;
-  }
-
-  .bk-welcome{
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    color: var(--bk-teal, #12403b);
-    margin-bottom: 2rem;
-  }
-
-  /* Sidebar */
-  .bk-account-nav{
-    background-color: #fff;
-    border: 1px solid var(--bk-line, #e7e2d8);
-    border-radius: 16px;
-    padding: .8rem;
-  }
-
-  .bk-account-nav .btn{
-    text-align: left;
-    border-radius: 10px;
-    font-weight: 600;
-    padding: .7rem 1rem;
-    margin-bottom: .4rem;
-    color: #fff;
-    background-color: var(--bk-teal, #12403b);
-    border: none;
-  }
-
-  .bk-account-nav .btn:hover{
-    background-color: #1c6b62;
-  }
-
-  /* Order cards */
-  .bk-order-card{
-    background-color: #fff;
-    border: 1px solid var(--bk-line, #e7e2d8);
-    border-radius: 18px;
-    box-shadow: 0 10px 26px rgba(18,64,59,0.06);
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .bk-order-card .row{
-    align-items: center;
-  }
-
-  .bk-order-img-wrap{
-    background-color: var(--bk-bg, #f6f4f0);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100px;
-    overflow: hidden;
-  }
-
-  .bk-order-img-wrap img{
-    max-height: 90px;
-    max-width: 90%;
-    object-fit: contain;
-  }
-
-  .bk-order-title{
-    font-family: 'Inter', sans-serif;
-    font-weight: 700;
-    color: var(--bk-ink, #1c1b1a);
-    margin-bottom: .3rem;
-    font-size: 1rem;
-  }
-
-  .bk-order-meta{
-    font-size: .9rem;
-    color: var(--bk-muted, #6f6a62);
-    margin-bottom: .2rem;
-  }
-
-  .bk-order-price{
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    color: var(--bk-teal, #12403b);
-    font-size: 1.05rem;
-  }
-
-  .bk-status-badge{
-    display: inline-block;
-    font-size: .78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .4px;
-    padding: .35rem .8rem;
-    border-radius: 999px;
-    margin-bottom: .7rem;
-  }
-
-  .bk-status-accepted{ background-color: rgba(18,64,59,0.1); color: var(--bk-teal, #12403b); }
-  .bk-status-packed{ background-color: rgba(23,162,184,0.12); color: #117a8b; }
-  .bk-status-ontheway{ background-color: rgba(232,163,61,0.16); color: #a3690f; }
-  .bk-status-delivered{ background-color: rgba(40,167,69,0.14); color: #1e7e34; }
-  .bk-status-cancel{ background-color: rgba(220,53,69,0.12); color: #b02a37; }
-
-  .bk-order-card .progress{
-    height: 8px;
-    border-radius: 999px;
-    background-color: var(--bk-bg, #f6f4f0);
-    overflow: hidden;
-  }
-
-  .bk-order-card .progress-bar{
-    border-radius: 999px;
-  }
-
-  .bk-empty-orders{
-    text-align: center;
-    padding: 4rem 1.5rem;
-    background-color: #fff;
-    border: 1px dashed var(--bk-line, #e7e2d8);
-    border-radius: 20px;
-    color: var(--bk-muted, #6f6a62);
-  }
-
-  .bk-empty-orders i{
-    font-size: 3rem;
-    color: var(--bk-teal, #12403b);
-    opacity: .3;
-    margin-bottom: 1rem;
-  }
-
-  @media (max-width: 767px){
-    .bk-order-card .col-sm-3{ margin-top: 1rem; }
-  }
-</style>
-
-<div class="bk-account-wrap">
-  <div class="container">
-
-    <h3 class="bk-welcome">Welcome, <span class="text-capitalize">{{request.user}}</span></h3>
-
+<section class="section">
+  <div class="wrap">
+    {% include '_account.html' with tab='orders' %}
+    {% for op in order_placed %}
     <div class="row">
-      <div class="col-sm-3 col-lg-2 mb-4">
-        <div class="bk-account-nav">
-          <ul class="list-unstyled m-0">
-            <li class="d-grid"><a href="{% url 'orders' %}" class="btn">Orders</a></li>
-          </ul>
-        </div>
+      <a class="thumb" href="{% url 'product-detail' op.product.id %}" aria-label="{{ op.product.title }}">{% with item=op.product %}{% include '_cover.html' %}{% endwith %}</a>
+      <div>
+        <h3>{{ op.product.title }}</h3>
+        <p class="desc">Ordered {{ op.ordered_date|date:"j M Y" }}, quantity {{ op.quantity }}</p>
+        <span class="amt">Rs. {{ op.total_cost }}</span>
       </div>
-
-      <div class="col-sm-9 col-lg-9 offset-lg-1">
-
-        {% for op in order_placed %}
-        <div class="bk-order-card">
-          <div class="row">
-            <div class="col-sm-2">
-              <div class="bk-order-img-wrap">
-                <img src="{{op.product.product_image.url}}" onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80'" alt="{{op.product.title}}">
-              </div>
-            </div>
-            <div class="col-sm-7">
-              <p class="bk-order-title">{{op.product.title}}</p>
-              <p class="bk-order-meta">Quantity: {{op.quantity}}</p>
-              <p class="bk-order-price">Rs. {{op.total_cost}}</p>
-            </div>
-            <div class="col-sm-3">
-              {% if op.status == 'Accepted' %}
-                <span class="bk-status-badge bk-status-accepted">{{op.status}}</span>
-                <div class="progress">
-                  <div class="progress-bar" role="progressbar" style="width: 20%; background-color: var(--bk-teal, #12403b);" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              {% endif %}
-              {% if op.status == 'Packed' %}
-                <span class="bk-status-badge bk-status-packed">{{op.status}}</span>
-                <div class="progress">
-                  <div class="progress-bar bg-info" role="progressbar" style="width: 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              {% endif %}
-              {% if op.status == 'On The Way' %}
-                <span class="bk-status-badge bk-status-ontheway">{{op.status}}</span>
-                <div class="progress">
-                  <div class="progress-bar" role="progressbar" style="width: 70%; background-color: var(--bk-amber, #e8a33d);" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              {% endif %}
-              {% if op.status == 'Delivered' %}
-                <span class="bk-status-badge bk-status-delivered">{{op.status}}</span>
-                <div class="progress">
-                  <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              {% endif %}
-              {% if op.status == 'Cancel' %}
-                <span class="bk-status-badge bk-status-cancel">{{op.status}}</span>
-                <div class="progress">
-                  <div class="progress-bar bg-danger" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              {% endif %}
-            </div>
-          </div>
-        </div>
-        {% empty %}
-        <div class="bk-empty-orders">
-          <i class="fa fa-box-open"></i>
-          <p class="mb-0">You haven't placed any orders yet.</p>
-        </div>
-        {% endfor %}
-
+      <div>
+        <span class="stamp {{ op.status }}">{{ op.status }}</span>
+        {% if op.status != 'Cancel' %}<div class="track" aria-hidden="true"><i style="--p:{% if op.status == 'Delivered' %}100{% elif op.status == 'On The Way' %}70{% elif op.status == 'Packed' %}40{% elif op.status == 'Accepted' %}20{% else %}6{% endif %}%"></i></div>{% endif %}
       </div>
     </div>
-
+    {% empty %}
+    <div class="slip panel">
+      <div class="badge"><i class="fas fa-box-open"></i></div>
+      <h2>No orders yet</h2>
+      <p>When you buy a book, you can follow it from here.</p>
+      <a class="btn" href="{% url 'books' %}">See every book</a>
+    </div>
+    {% endfor %}
   </div>
-</div>
-
+</section>
 {% endblock main-content %}

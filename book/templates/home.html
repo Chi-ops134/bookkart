@@ -1,297 +1,54 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}Home{% endblock title %}
-
-{% block banner-slider %}
-<style>
-  .bk-hero-carousel{
-    position: relative;
-  }
-
-  .bk-hero-carousel .carousel-item{
-    height: 62vh;
-    min-height: 340px;
-    max-height: 560px;
-  }
-
-  .bk-hero-carousel .carousel-item img{
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-  }
-
-  .bk-hero-carousel::after{
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(11,40,37,0.55) 0%, rgba(11,40,37,0.15) 45%, rgba(11,40,37,0.75) 100%);
-    pointer-events: none;
-  }
-
-  .bk-hero-caption{
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #f6f4f0;
-    padding: 1.5rem;
-  }
-
-  .bk-hero-caption .bk-hero-eyebrow{
-    display: inline-block;
-    background-color: rgba(232,163,61,0.2);
-    color: var(--bk-amber, #e8a33d);
-    font-weight: 700;
-    font-size: .78rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: .4rem .9rem;
-    border-radius: 999px;
-    margin-bottom: 1rem;
-  }
-
-  .bk-hero-caption h1{
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    font-size: 2.6rem;
-    max-width: 760px;
-    line-height: 1.15;
-    margin-bottom: 1.4rem;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.25);
-  }
-
-  .bk-hero-caption h1 .accent{
-    color: var(--bk-amber, #e8a33d);
-  }
-
-  .bk-hero-caption .bk-hero-btn{
-    background-color: var(--bk-amber, #e8a33d);
-    color: #12403b;
-    font-weight: 700;
-    padding: .75rem 1.8rem;
-    border-radius: 999px;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  .bk-hero-carousel .carousel-indicators [data-bs-target]{
-    background-color: var(--bk-amber, #e8a33d);
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    margin: 0 5px;
-  }
-
-  .bk-hero-carousel .carousel-control-prev,
-  .bk-hero-carousel .carousel-control-next{
-    width: 5%;
-    z-index: 3;
-  }
-
-  @media (max-width: 767px){
-    .bk-hero-caption h1{ font-size: 1.8rem; }
-    .bk-hero-carousel .carousel-item{ height: 48vh; }
-  }
-</style>
-
-<div id="carouselExampleSlidesOnly" class="carousel slide bk-hero-carousel" data-bs-ride="carousel">
-  <div class="carousel-indicators">
-    <button type="button" data-bs-target="#carouselExampleSlidesOnly" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-    <button type="button" data-bs-target="#carouselExampleSlidesOnly" data-bs-slide-to="1" aria-label="Slide 2"></button>
-  </div>
-  <div class="carousel-inner">
-    <div class="carousel-item active">
-      <img src="{% static 'app/images/banner/Designer.png' %}" onerror="this.src='https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1600&q=80'" class="d-block w-100" alt="banner image">
-    </div>
-    <div class="carousel-item">
-      <img src="{% static 'app/images/banner/qwe.jpg' %}" onerror="this.src='https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1600&q=80'" class="d-block w-100" alt="banner image">
-    </div>
-
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleSlidesOnly" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleSlidesOnly" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
-
-  <div class="bk-hero-caption">
-    <span class="bk-hero-eyebrow">Buy · Sell · Reuse</span>
-    <h1>Give Your Books a <span class="accent">Second Story</span></h1>
-    <a href="#our-products" class="bk-hero-btn">Explore Products</a>
-  </div>
-</div>
-{% endblock banner-slider %}
-
-{% block information %}
-<style>
-  .bk-info-strip{
-    background: linear-gradient(120deg, var(--bk-teal, #12403b) 0%, #0b2825 100%);
-    padding: 3rem 1.5rem;
-    text-align: center;
-    color: #f6f4f0;
-  }
-
-  .bk-info-strip h1{
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    font-size: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .bk-info-strip small{
-    display: block;
-    max-width: 760px;
-    margin: 0 auto;
-    color: #d8d3c6;
-    font-size: 1rem;
-    line-height: 1.7;
-  }
-</style>
-
-<div class="bk-info-strip">
-  <h1>STUDENTS BOOK EXCHANGE HUB</h1>
-  <small>Introducing the "Student Book Exchange Hub": An innovative online platform fostering community-driven resource sharing among students. By facilitating the exchange of textbooks and essential items, we promote cost effectiveness and sustainability in education. Join us in enhancing the student experience while championing environmental stewardship</small>
-</div>
-{% endblock information %}
-
 {% block main-content %}
-
-<style>
-  .bk-products-wrap{
-    background-color: var(--bk-bg, #f6f4f0);
-    padding: 3.5rem 0 4rem;
-  }
-
-  .bk-products-title{
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    color: var(--bk-teal, #12403b);
-    text-align: center;
-    margin-bottom: .5rem;
-  }
-
-  .bk-products-rule{
-    width: 60px;
-    height: 3px;
-    background-color: var(--bk-amber, #e8a33d);
-    margin: 0 auto 3rem;
-    border-radius: 2px;
-  }
-
-  .bk-cat-card{
-    background-color: #fff;
-    border: 1px solid var(--bk-line, #e7e2d8);
-    border-radius: 18px;
-    overflow: hidden;
-    text-decoration: none;
-    display: block;
-    color: inherit;
-    height: 100%;
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-
-  .bk-cat-card:hover{
-    transform: translateY(-5px);
-    box-shadow: 0 16px 32px rgba(18,64,59,0.12);
-    color: inherit;
-  }
-
-  .bk-cat-img-wrap{
-    height: 190px;
-    overflow: hidden;
-    background-color: var(--bk-bg, #f6f4f0);
-  }
-
-  .bk-cat-img-wrap img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .3s ease;
-  }
-
-  .bk-cat-card:hover .bk-cat-img-wrap img{
-    transform: scale(1.06);
-  }
-
-  .bk-cat-label{
-    padding: 1.1rem;
-    text-align: center;
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--bk-teal, #12403b);
-    letter-spacing: .3px;
-  }
-</style>
-
-<div class="bk-products-wrap" id="our-products">
-  <div class="container">
-    <h2 class="bk-products-title">Our Products</h2>
-    <div class="bk-products-rule"></div>
-
-    <div class="row g-4 mb-4">
-      <div class="col-md-4 col-sm-4">
-        <a href="{% url 'category' 'GH' %}" class="bk-cat-card">
-          <div class="bk-cat-img-wrap">
-            <img src="{% static 'app/images/product/maths.jpeg' %}" onerror="this.src='https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80'" alt="Maths">
-          </div>
-          <div class="bk-cat-label">MATHS</div>
-        </a>
-      </div>
-      <div class="col-md-4 col-sm-4">
-        <a href="{% url 'category' 'CR' %}" class="bk-cat-card">
-          <div class="bk-cat-img-wrap">
-            <img src="{% static 'app/images/product/graphics.jpeg' %}" onerror="this.src='https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=80'" alt="Graphics">
-          </div>
-          <div class="bk-cat-label">GRAPHICS</div>
-        </a>
-      </div>
-      <div class="col-md-4 col-sm-4">
-        <a href="{% url 'category' 'IC' %}" class="bk-cat-card">
-          <div class="bk-cat-img-wrap">
-            <img src="{% static 'app/images/product/english.jpeg' %}" onerror="this.src='https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80'" alt="English">
-          </div>
-          <div class="bk-cat-label">ENGLISH</div>
-        </a>
+<section class="stall">
+  <div class="wrap">
+    <div class="pitch">
+      <h1>Someone has just finished the book you need</h1>
+      <div>
+        <p>{{ total }} books and study items are on sale from students right now.</p>
+        <form class="search" role="search" action="{% url 'search' %}" data-suggest="{% url 'suggest' %}">
+        <input type="search" name="search" value="{{ request.GET.search }}" placeholder="Which book are you after?" aria-label="Search for books" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
       </div>
     </div>
-
-    <div class="row g-4">
-      <div class="col-md-4 col-sm-4">
-        <a href="{% url 'category' 'MS' %}" class="bk-cat-card">
-          <div class="bk-cat-img-wrap">
-            <img src="{% static 'app/images/product/engmaths.jpeg' %}" onerror="this.src='https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80'" alt="Graph Theory">
-          </div>
-          <div class="bk-cat-label">GRAPH THEORY</div>
-        </a>
+    <div class="piles">
+      {% for pile in piles %}
+      <div class="pile">
+        {% for item in pile %}<a class="c{{ item.look }}" style="--n:{{ forloop.counter }}" href="{% url 'product-detail' item.id %}" title="{{ item.title }}"><span>{{ item.title }}</span><em>Rs. {{ item.discounted_price|floatformat }}</em></a>{% endfor %}
       </div>
-      <div class="col-md-4 col-sm-4">
-        <a href="{% url 'category' 'ML' %}" class="bk-cat-card">
-          <div class="bk-cat-img-wrap">
-            <img src="{% static 'app/images/product/labcoat.jpeg' %}" onerror="this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80'" alt="Labcoat">
-          </div>
-          <div class="bk-cat-label">LABCOAT</div>
-        </a>
-      </div>
-      <div class="col-md-4 col-sm-4">
-        <a href="{% url 'category' 'OT' %}" class="bk-cat-card">
-          <div class="bk-cat-img-wrap">
-            <img src="{% static 'app/images/product/calculator.jpeg' %}" onerror="this.src='https://images.unsplash.com/photo-1587145820266-a5951ee6f620?auto=format&fit=crop&w=600&q=80'" alt="Calculator">
-          </div>
-          <div class="bk-cat-label">CALCULATOR (Scientific)</div>
-        </a>
-      </div>
+      {% endfor %}
     </div>
-
-
   </div>
-</div>
-
+  <div class="pavement"></div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2>Just put out</h2><a href="{% url 'books' %}">See every book</a></div>
+    <div class="run">{% for item in latest %}{% include '_book.html' %}{% endfor %}</div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sign">
+      <div>
+        <h2>Done with yours? Put it out here.</h2>
+        <p>Write the title and your price. You can add the photo and details on the next page.</p>
+      </div>
+      <form action="{% url 'sell' %}">
+        <label>Book title<input class="form-control" name="title" maxlength="100" required placeholder="Engineering Physics"></label>
+        <label>Your price (Rs.)<input class="form-control" name="discounted_price" type="number" min="1" required placeholder="250"></label>
+        <button type="submit" class="btn">Start selling</button>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Cheapest on the pavement</h2><a href="{% url 'books' %}?sort=low">See all, lowest price first</a></div>
+    <div class="run">{% for item in bargains %}{% include '_book.html' %}{% endfor %}</div>
+  </div>
+</section>
 {% endblock main-content %}

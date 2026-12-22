@@ -19,9 +19,20 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
-from django.conf.urls.static import static
+from django.db import connection
+from django.http import HttpResponse
+from django.urls import re_path
+from django.views.static import serve
+
+def healthz(request):
+    """The load balancer calls this to see if a server and its database are working."""
+    connection.ensure_connection()
+    return HttpResponse('ok')
 
 urlpatterns = [
+    path("healthz", healthz),
     path("admin/", admin.site.urls),
     path("", include("book.urls")),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    # Book photos students upload
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+]

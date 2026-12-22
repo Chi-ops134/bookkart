@@ -1,26 +1,19 @@
-{% load static %}
-<html lang="en">
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="morning">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/all.min.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <title> BookKart | {% block title %}{% endblock title %}</title>
-
-    <!-- Start of Async Drift Code -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookKart | {% block title %}{% endblock title %}</title>
+  <script>
+    /* Set the saved theme before anything is drawn */
+    try { var t = localStorage.getItem('bookkart-theme'); if (['morning', 'night', 'monsoon'].indexOf(t) > -1) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Bungee&family=Hind:wght@400;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'app/css/market.css' %}">
+  <!-- Start of Async Drift Code -->
 <script>
   "use strict";
   !function() {
@@ -47,362 +40,89 @@
   drift.load('4ngbbptimyyk');
   </script>
   <!-- End of Async Drift Code -->
-
-  <style>
-    :root{
-      --bk-ink: #1c1b1a;
-      --bk-paper: #ffffff;
-      --bk-bg: #f6f4f0;
-      --bk-teal: #12403b;
-      --bk-teal-light: #1c6b62;
-      --bk-amber: #e8a33d;
-      --bk-line: #e7e2d8;
-      --bk-muted: #6f6a62;
-    }
-
-    body{
-      background-color: var(--bk-bg);
-      color: var(--bk-ink);
-      font-family: 'Inter', sans-serif;
-      padding-bottom: 60px;
-    }
-
-    h1, h2, h3, h4, h5, h6, .bk-heading{
-      font-family: 'Fraunces', serif;
-    }
-
-    /* ===== Modern sticky navbar ===== */
-    .bk-navbar{
-      position: sticky;
-      top: 0;
-      z-index: 1030;
-      background: rgba(255,255,255,0.85);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--bk-line);
-      padding: .6rem 0;
-    }
-
-    .bk-navbar .container-fluid{
-      padding-left: 2rem;
-      padding-right: 2rem;
-    }
-
-    /* Brand */
-    .bk-navbar .navbar-brand{
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-    }
-
-    .bk-navbar .navbar-brand img{
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
-    /* Inline SVG logo mark (book + cart) */
-    .bk-logo-mark{
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-    }
-
-    .bk-brand-name{
-      font-family: 'Fraunces', serif;
-      font-weight: 900;
-      font-size: 1.4rem;
-      color: var(--bk-teal);
-      letter-spacing: -.3px;
-    }
-
-    .bk-brand-name span{
-      color: var(--bk-amber);
-    }
-
-    /* Nav links - pill style with underline hover */
-    .bk-navbar .nav-link{
-      color: var(--bk-ink) !important;
-      font-weight: 500;
-      font-size: .95rem;
-      padding: .5rem .9rem !important;
-      border-radius: 999px;
-      transition: all .2s ease;
-    }
-
-    .bk-navbar .nav-link:hover,
-    .bk-navbar .nav-link.active{
-      background-color: var(--bk-teal);
-      color: #fff !important;
-    }
-
-    .bk-navbar .dropdown-menu{
-      border: 1px solid var(--bk-line);
-      border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(18,64,59,0.12);
-      padding: .5rem;
-      margin-top: .5rem;
-    }
-
-    .bk-navbar .dropdown-item{
-      border-radius: 8px;
-      font-weight: 500;
-      padding: .55rem .8rem;
-    }
-
-    .bk-navbar .dropdown-item:hover{
-      background-color: var(--bk-teal);
-      color: #fff;
-    }
-
-    /* Search - pill, centered feel */
-    .bk-search-form{
-      background: var(--bk-paper);
-      border: 1px solid var(--bk-line);
-      border-radius: 999px;
-      padding: .25rem .3rem .25rem 1.1rem;
-      display: flex;
-      align-items: center;
-      min-width: 280px;
-    }
-
-    .bk-search-form .form-control{
-      border: none;
-      background: transparent;
-      box-shadow: none !important;
-      font-size: .9rem;
-    }
-
-    .bk-search-form .btn-search{
-      border-radius: 999px;
-      background-color: var(--bk-teal);
-      color: #fff;
-      border: none;
-      padding: .4rem 1.1rem;
-      font-weight: 600;
-      font-size: .85rem;
-    }
-
-    .btn-sell-pill{
-      border-radius: 999px;
-      background-color: var(--bk-amber);
-      color: var(--bk-ink);
-      border: none;
-      padding: .5rem 1.2rem;
-      font-weight: 700;
-      font-size: .88rem;
-      white-space: nowrap;
-      transition: transform .15s ease;
-    }
-
-    .btn-sell-pill:hover{
-      transform: translateY(-1px);
-      color: var(--bk-ink);
-    }
-
-    /* Icon buttons (cart / wishlist) */
-    .bk-icon-btn{
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background-color: var(--bk-bg);
-      color: var(--bk-teal) !important;
-      border: 1px solid var(--bk-line);
-      font-size: 1.05rem;
-      transition: all .2s ease;
-    }
-
-    .bk-icon-btn:hover{
-      background-color: var(--bk-teal);
-      color: #fff !important;
-    }
-
-    .bk-icon-btn .bk-count{
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      background-color: var(--bk-amber);
-      color: var(--bk-ink);
-      font-size: .65rem;
-      font-weight: 700;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
-      border: 2px solid var(--bk-paper);
-    }
-
-    /* Auth links (guest) */
-    .bk-auth-link{
-      font-weight: 600;
-      color: var(--bk-teal) !important;
-    }
-
-    .bk-auth-cta{
-      background-color: var(--bk-teal);
-      color: #fff !important;
-      border-radius: 999px;
-      padding: .5rem 1.2rem !important;
-      font-weight: 600;
-    }
-
-    .bk-auth-cta:hover{
-      background-color: var(--bk-teal-light);
-    }
-
-    /* Avatar circle for profile dropdown */
-    .bk-avatar{
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--bk-teal);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: .9rem;
-      font-family: 'Fraunces', serif;
-    }
-
-    /* ===== Footer ===== */
-    .bk-footer{
-      background-color: var(--bk-teal);
-      color: #f1ede3;
-      font-family: 'Inter', sans-serif;
-      font-size: .85rem;
-      letter-spacing: .3px;
-    }
-
-    #sideNav ul#MenuItems li a{
-      color: var(--bk-ink);
-      font-family: 'Inter', sans-serif;
-    }
-
-    @media (max-width: 991px){
-      .bk-search-form{ min-width: 0; margin: .75rem 0; }
-      .bk-navbar .container-fluid{ padding-left: 1rem; padding-right: 1rem; }
-    }
-  </style>
 </head>
 <body>
-
-  <nav class="navbar navbar-expand-lg bk-navbar">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="{% url 'home' %}">
-        <!-- Inline SVG logo mark: open book forming a cart/basket shape -->
-        <svg class="bk-logo-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BookKart logo">
-          <rect x="2" y="2" width="44" height="44" rx="12" fill="#12403B"/>
-          <path d="M10 15c0-1.1.9-2 2-2h9c1.66 0 3 1.34 3 3v16c0-1.1-.9-2-2-2h-10c-1.1 0-2-.9-2-2V15z" fill="#F6F4F0"/>
-          <path d="M38 15c0-1.1-.9-2-2-2h-9c-1.66 0-3 1.34-3 3v16c0-1.1.9-2 2-2h10c1.1 0 2-.9 2-2V15z" fill="#E8A33D"/>
-          <line x1="24" y1="16" x2="24" y2="32" stroke="#0B2825" stroke-width="1.4"/>
-        </svg>
-        <span class="bk-brand-name">Book<span>Kart</span></span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="{% url 'home' %}" aria-label="BookKart home">Book<b>Kart</b></a>
+      {% if request.user.is_authenticated %}
+      <form class="search" role="search" action="{% url 'search' %}" data-suggest="{% url 'suggest' %}">
+        <input type="search" name="search" value="{{ request.GET.search }}" placeholder="Title, author or subject" aria-label="Search for books" autocomplete="off">
+        <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+      </form>
+      {% endif %}
+      <div class="tools">
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-set="morning" title="Morning market" aria-label="Morning market theme"><i class="fas fa-sun"></i></button>
+          <button type="button" data-set="night" title="Night market" aria-label="Night market theme"><i class="fas fa-moon"></i></button>
+          <button type="button" data-set="monsoon" title="Monsoon" aria-label="Monsoon theme"><i class="fas fa-umbrella"></i></button>
+        </div>
         {% if request.user.is_authenticated %}
-
-        <ul class="navbar-nav mx-lg-3 mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Home</a>
-          </li>
-
-          
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'about' %}">About Us</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'profile' %}">account</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'category' 'OT' %}">Products</a>
-          </li>
-        </ul>
-
-        <form class="bk-search-form mx-lg-auto" role="search" action="/search">
-          <input class="form-control" type="search" placeholder="Search for books..." name="search" aria-label="Search">
-          <button class="btn btn-search" type="submit">Search</button>
-        </form>
-
-        
-
-        <ul class="navbar-nav align-items-lg-center ms-lg-3 mb-2 mb-lg-0 gap-2">
-          <li class="nav-item">
-            <a href="{% url 'sell' %}" class="btn btn-sell-pill">+ Sell a Book</a>
-          </li>
-
-          <li class="nav-item">
-            <a href="{% url 'showwishlist' %}" class="bk-icon-btn">
-              <i class="fa fa-heart"></i>
-              {% if wishitem > 0 %}<span class="bk-count">{{wishitem}}</span>{% endif %}
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="{% url 'showcart' %}" class="bk-icon-btn">
-              <i class="fa fa-shopping-cart"></i>
-              {% if totalitem > 0 %}<span class="bk-count">{{totalitem}}</span>{% endif %}
-            </a>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link p-0" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <span class="bk-avatar">A</span>
-            </a>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-              <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
-              <li><a class="dropdown-item" href="{% url 'orders' %}">Orders</a></li>
-              <li><a class="dropdown-item" href="{% url 'passwordchange' %}">Change Password</a></li>
-              <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
-            </ul>
-          </li>
-        </ul>
-
+        <a href="{% url 'showwishlist' %}" class="icon" aria-label="Wishlist"><i class="fas fa-heart"></i>{% if wishitem %}<span class="count">{{ wishitem }}</span>{% endif %}</a>
+        <a href="{% url 'showcart' %}" class="icon to-cart" aria-label="Cart"><i class="fas fa-shopping-cart"></i>{% if totalitem %}<span class="count">{{ totalitem }}</span>{% endif %}</a>
+        <details class="drop">
+          <summary aria-label="Your account"><span class="avatar">{{ request.user.username|slice:":1" }}</span></summary>
+          <div class="drop-list">
+            <a href="{% url 'profile' %}">Profile</a>
+            <a href="{% url 'address' %}">Addresses</a>
+            <a href="{% url 'orders' %}">Orders</a>
+            <a href="{% url 'sell' %}">Sell a book</a>
+            <a href="{% url 'passwordchange' %}">Change password</a>
+            <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit">Log out</button></form>
+          </div>
+        </details>
         {% else %}
-        <ul class="navbar-nav ms-auto align-items-lg-center mb-2 mb-lg-0 gap-2">
-          <li class="nav-item">
-            <a href="{% url 'login' %}" class="nav-link bk-auth-link">Login</a>
-          </li>
-          <li class="nav-item">
-            <a href="{% url 'customerregistration' %}" class="nav-link bk-auth-cta">Sign Up</a>
-          </li>
-        </ul>
+        <a href="{% url 'login' %}" class="btn small ghost">Log in</a>
+        <a href="{% url 'customerregistration' %}" class="btn small">Sign up</a>
         {% endif %}
       </div>
     </div>
+  </header>
+  {% if request.user.is_authenticated %}
+  <nav class="tags" aria-label="Browse">
+    <a href="{% url 'books' %}" {% if request.resolver_match.url_name == 'books' %}aria-current="page"{% endif %}>Every book</a>
+    <a href="{% url 'category' '1Y' %}" {% if val == '1Y' %}aria-current="page"{% endif %}>First year</a>
+    <a href="{% url 'category' '2Y' %}" {% if val == '2Y' %}aria-current="page"{% endif %}>Second year</a>
+    <a href="{% url 'category' '3Y' %}" {% if val == '3Y' %}aria-current="page"{% endif %}>Third year</a>
+    <a href="{% url 'category' '4Y' %}" {% if val == '4Y' %}aria-current="page"{% endif %}>Final year</a>
+    <a href="{% url 'category' 'GH' %}" {% if val == 'GH' %}aria-current="page"{% endif %}>Maths</a>
+    <a href="{% url 'category' 'CR' %}" {% if val == 'CR' %}aria-current="page"{% endif %}>Graphics</a>
+    <a href="{% url 'category' 'IC' %}" {% if val == 'IC' %}aria-current="page"{% endif %}>English</a>
+    <a href="{% url 'category' 'MS' %}" {% if val == 'MS' %}aria-current="page"{% endif %}>Graph theory</a>
+    <a href="{% url 'category' 'NV' %}" {% if val == 'NV' %}aria-current="page"{% endif %}>Novels</a>
+    <a href="{% url 'category' 'ML' %}" {% if val == 'ML' %}aria-current="page"{% endif %}>Lab wear</a>
+    <a href="{% url 'category' 'OT' %}" {% if val == 'OT' %}aria-current="page"{% endif %}>Everything else</a>
+    <a href="{% url 'sell' %}" {% if request.resolver_match.url_name == 'sell' %}aria-current="page"{% endif %}>+ Sell yours</a>
   </nav>
+  {% endif %}
 
-  {% block banner-slider %}{% endblock banner-slider %}
-  {% block information %}{% endblock information %}
-  {% block main-content %}{% endblock main-content %}
-  {% block payment-gateway %} {% endblock payment-gateway %}
+  {% if messages %}
+  <div class="wrap" role="status">
+    {% for msg in messages %}<p class="alert alert-{{ msg.tags }}">{{ msg }}</p>{% endfor %}
+  </div>
+  {% endif %}
 
-  <footer class="container-fluid fixed-bottom bk-footer text-center p-2 mt-5">
-    || Developed by : Team 4 ||
+  <main>
+    {% block banner-slider %}{% endblock banner-slider %}
+    {% block information %}{% endblock information %}
+    {% block main-content %}{% endblock main-content %}
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>BookKart, the student book market.</p>
+      <ul>
+        <li><a href="{% url 'books' %}">Every book</a></li>
+        <li><a href="{% url 'sell' %}">Sell</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+    </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.min.js" integrity="sha384-IDwe1+LCz02ROU9k972gdyvl+AESN10+x7tBKgc9I5HFtuNz0wWnPclzo6p9vxnk" crossorigin="anonymous"></script>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-
-  <script src="{% static 'app/js/owl.carousel.min.js' %}"></script>
-  <script src="{% static 'app/js/all.min.js' %}"></script>
   <script src="{% static 'app/js/myscript.js' %}"></script>
-
+  <script src="{% static 'app/js/theme.js' %}"></script>
+  {% block payment-gateway %}{% endblock payment-gateway %}
 </body>
 </html>

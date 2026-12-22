@@ -1,122 +1,19 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Search Results{% endblock title %}
+{% block title %}Search{% endblock title %}
 {% block main-content %}
-
-<style>
-  .bk-search-wrap{
-    background-color: var(--bk-bg, #f6f4f0);
-    padding: 2.5rem 1rem;
-  }
-
-  .bk-search-count{
-    color: var(--bk-muted, #6f6a62);
-    font-size: .9rem;
-    margin-bottom: 1.2rem;
-  }
-
-  .bk-search-empty{
-    background-color: #fff;
-    border-radius: 22px;
-    box-shadow: 0 16px 40px rgba(18,64,59,0.1);
-    padding: 3rem 2rem;
-    text-align: center;
-    color: var(--bk-muted, #6f6a62);
-  }
-
-  .bk-prod-card{
-    background-color: #fff;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(18,64,59,0.08);
-    overflow: hidden;
-    text-decoration: none;
-    display: block;
-    height: 100%;
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
-
-  .bk-prod-card:hover{
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(18,64,59,0.14);
-    text-decoration: none;
-  }
-
-  .bk-prod-img-box{
-    background-color: var(--bk-bg, #f6f4f0);
-    aspect-ratio: 4/3;
-    overflow: hidden;
-  }
-
-  .bk-prod-img-box img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .bk-prod-body{
-    padding: 14px 16px 16px;
-    text-align: left;
-  }
-
-  .bk-prod-title{
-    font-weight: 700;
-    color: var(--bk-teal, #12403b);
-    font-size: .95rem;
-    margin-bottom: 6px;
-  }
-
-  .bk-prod-price-row{
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .bk-prod-price{
-    color: #d85a30;
-    font-weight: 700;
-    font-size: .9rem;
-  }
-
-  .bk-prod-strike{
-    color: #a8a29a;
-    font-size: .8rem;
-    text-decoration: line-through;
-  }
-</style>
-
-<div class="bk-search-wrap">
-  <div class="container">
-
+<section class="section">
+  <div class="wrap">
     {% if product %}
-      <p class="bk-search-count">{{ product|length }} result{{ product|length|pluralize }} found</p>
-
-      <div class="row g-3">
-        {% for prod in product %}
-          <div class="col-sm-4 col-6">
-            <a href="{% url 'product-detail' prod.id %}" class="bk-prod-card">
-              <div class="bk-prod-img-box">
-                <img src="{{ prod.product_image.url }}" onerror="this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80'" alt="{{ prod.title }}">
-              </div>
-              <div class="bk-prod-body">
-                <div class="bk-prod-title">{{ prod.title }}</div>
-                <div class="bk-prod-price-row">
-                  <span class="bk-prod-price">Rs. {{ prod.discounted_price }}/-</span>
-                  <span class="bk-prod-strike">Rs. {{ prod.selling_price }}/-</span>
-                </div>
-              </div>
-            </a>
-          </div>
-        {% endfor %}
-      </div>
-
+    <h1>{% if exact %}“{{ query }}”{% else %}Close to “{{ query }}”{% endif %}</h1>
+    <p class="lede">{% if exact %}{{ product|length }} item{{ product|length|pluralize }} found{% else %}No exact match, but these are similar.{% endif %}</p>
+    <div class="books">{% for item in product %}{% include '_book.html' %}{% endfor %}</div>
     {% else %}
-      <div class="bk-search-empty">
-        <i class="fas fa-search fa-2x mb-3" style="color: rgba(18,64,59,0.3);"></i>
-        <p class="mb-0">No books found matching your search.</p>
-      </div>
+    <h1>{% if query %}Nobody is selling “{{ query }}” yet{% else %}What are you looking for?{% endif %}</h1>
+    <p class="lede">{% if query %}New books are added by students, so check again soon. Until then, here is what is on sale.{% else %}Search by title, author, subject or year. Here is what is new.{% endif %}</p>
+    <div class="books">{% for item in others %}{% include '_book.html' %}{% endfor %}</div>
+    <p style="margin-top:2rem"><a class="btn" href="{% url 'books' %}">See every book</a></p>
     {% endif %}
-
   </div>
-</div>
-
+</section>
 {% endblock main-content %}

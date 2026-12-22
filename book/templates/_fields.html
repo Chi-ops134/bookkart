@@ -1,0 +1,10 @@
+{% csrf_token %}
+{% for fm in form.hidden_fields %}{{ fm }}{% endfor %}
+{% for error in form.non_field_errors %}<p class="alert alert-danger full" role="alert">{{ error }}</p>{% endfor %}
+{% for fm in form.visible_fields %}
+<div class="field">
+  {{ fm.label_tag }}
+  {{ fm }}
+  {% if fm.errors %}<small class="err">{{ fm.errors|striptags }}</small>{% endif %}
+</div>
+{% endfor %}

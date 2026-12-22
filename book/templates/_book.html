@@ -1,0 +1,9 @@
+<a class="book" href="{% url 'product-detail' item.id %}">
+  <div class="volume">
+    {% include '_cover.html' %}
+    <div class="tag">Rs. {{ item.discounted_price|floatformat }}</div>
+  </div>
+  <h3>{{ item.title }}</h3>
+  <p class="by">{{ item.composition }}</p>
+  {% if item.saving %}<p class="save"><s><span class="sr">New price </span>Rs. {{ item.selling_price|floatformat }}</s> Save Rs. {{ item.saving|floatformat }}</p>{% endif %}
+</a>

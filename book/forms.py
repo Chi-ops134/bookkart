@@ -44,6 +44,13 @@ class BookSellForm(forms.ModelForm):
     class Meta:
         model = Product
         fields = ['title', 'category', 'selling_price', 'discounted_price', 'description', 'composition', 'prodapp', 'product_image']
+        labels = {
+            'selling_price': 'Original price',
+            'discounted_price': 'Your price',
+            'composition': 'Publisher / author',
+            'prodapp': 'Best for',
+            'product_image': 'Photo',
+        }
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. Engineering Mathematics Vol 1'}),
             'category': forms.Select(attrs={'class': 'form-control'}),

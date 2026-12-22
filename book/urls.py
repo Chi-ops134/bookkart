@@ -27,6 +27,8 @@ urlpatterns = [
     path('orders/', views.orders, name='orders'),
 
     path('search/',views.search,name='search'),
+    path('search/suggest/',views.suggest,name='suggest'),
+    path('books/',views.all_books,name='books'),
     path('sell/', views.sell_book, name='sell'),
     path('wishlist/', views.show_wishlist, name='showwishlist'),
 
